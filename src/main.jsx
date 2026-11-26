@@ -37,10 +37,15 @@ import './index.css'
   }
 })()
 
+// La ruta base sale de vite.config.js (o de --base en los scripts :tk):
+// "/" en producción en la raíz, "/tk/" si se compila para una carpeta.
+// Así el enrutador, los enlaces, las imágenes y el productos.json usan siempre la misma base.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <HelmetProvider>
-      <BrowserRouter basename="/">
+      <BrowserRouter basename={basename}>
         <App />
       </BrowserRouter>
     </HelmetProvider>

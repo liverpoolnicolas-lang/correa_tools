@@ -4,10 +4,13 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "deploy": "npm run build && gh-pages -d dist"
+    "dev:prod": "vite",
+    "dev": "vite --base=/correa_tools/",
+    "build:prod": "vite build",
+    "build": "vite build --base=/correa_tools/",
+    "preview:prod": "vite preview",
+    "preview": "vite preview --base=/correa_tools/",
+    "deploy": "npm run build:ct && gh-pages -d dist"
   },
   "dependencies": {
     "react": "^18.2.0",
